@@ -84,6 +84,25 @@ packages:
       url: https://url-to-package-file.com/used-in-direct_url-type.deb
 ```
 
+### Expected download failures
+
+If a package is temporarily unavailable, set `download_should_fail: true` alongside `type`
+for that package. This optional setting defaults to `false` and works with all download types.
+
+```yaml
+packages:
+  example:
+    type: direct_url
+    download_should_fail: true
+    config:
+      url: https://example.org/example.deb
+```
+
+The action still attempts the download. If the download fails, the action logs the expected
+failure and continues with the next package. If the download succeeds, the action skips
+the upload and reports an error so you know the package is available again.
+Remove the setting or set it to `false` to resume syncing the package.
+
 ## Available package download types
 
 ### `direct_url`
